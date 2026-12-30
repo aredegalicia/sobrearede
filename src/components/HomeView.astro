@@ -1,5 +1,6 @@
 ---
 import HeroVisual from './HeroVisual.astro';
+import MediaSlot from './MediaSlot.astro';
 import ThreadRule from './ThreadRule.astro';
 import { getCopy } from '../lib/copy';
 import { href, type Lang } from '../lib/i18n';
@@ -10,6 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = getCopy(lang);
+const project = copy.projects.featured;
 ---
 
 <section class="hero">
@@ -35,30 +37,20 @@ const copy = getCopy(lang);
 </section>
 
 <section class="section home-preview">
-  <div class="wrap split">
-    <div>
-      <p class="arede-label">{copy.home.conceptLabel}</p>
-      <h2 class="arede-h2" set:html={copy.home.conceptTitle} />
-    </div>
-    <div class="prose">
-      {copy.home.conceptBody.map((p) => <p>{p}</p>)}
-    </div>
-  </div>
-</section>
-
-<section class="section home-preview">
   <div class="wrap">
     <ThreadRule />
     <p class="arede-label">{copy.home.servicesLabel}</p>
     <h2 class="arede-h2" set:html={copy.home.servicesTitle} />
+    <p class="lead">{copy.services.delegate}</p>
     <ol class="service-list">
       {
-        copy.services.items.slice(0, 4).map((item, i) => (
+        copy.services.items.map((item, i) => (
           <li>
             <span class="service-index">{String(i + 1).padStart(2, '0')}</span>
             <div>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
+              <MediaSlot src={item.image} alt={item.imageAlt} />
             </div>
           </li>
         ))
@@ -70,40 +62,19 @@ const copy = getCopy(lang);
 
 <section class="section home-preview">
   <div class="wrap">
-    <p class="arede-label">{copy.home.methodLabel}</p>
-    <h2 class="arede-h2" set:html={copy.home.methodTitle} />
-    <p class="lead">{copy.home.methodPrinciple}</p>
-    <div class="method-grid" style="margin-top: 2rem;">
-      {
-        copy.method.steps.map((step) => (
-          <article class="method-card">
-            <span class="letter">{step.letter}</span>
-            <div>
-              <h3>{step.name}</h3>
-              <p>{step.text}</p>
-            </div>
-          </article>
-        ))
-      }
-    </div>
-    <a class="more-link" href={href('method', lang)}>{copy.home.methodCta}</a>
-  </div>
-</section>
-
-<section class="section home-preview">
-  <div class="wrap">
-    <p class="arede-label">{copy.home.workLabel}</p>
-    <h2 class="arede-h2" set:html={copy.home.workTitle} />
-    <article class="featured-work" style="margin-top: 2rem;">
+    <p class="arede-label">{copy.home.projectsLabel}</p>
+    <h2 class="arede-h2" set:html={copy.home.projectsTitle} />
+    <article class="featured-work">
       <div>
-        <p class="arede-label">{copy.work.featured.place}</p>
-        <h3>{copy.work.featured.name}</h3>
-        <p>{copy.work.featured.lead}</p>
-        {copy.work.featured.body.map((p) => <p>{p}</p>)}
+        <p class="arede-label">{project.place}</p>
+        <h3>{project.name}</h3>
+        <p>{project.lead}</p>
+        {project.body.map((p) => <p>{p}</p>)}
+        <MediaSlot src={project.image} alt={project.imageAlt} />
       </div>
-      <div class="facts">
+      <div class="facts facts-3">
         {
-          copy.work.featured.facts.map((fact) => (
+          project.facts.map((fact) => (
             <div class="fact">
               <b>{fact.value}</b>
               <span>{fact.label}</span>
@@ -112,11 +83,23 @@ const copy = getCopy(lang);
         }
       </div>
     </article>
-    <a class="more-link" href={href('work', lang)}>{copy.home.workCta}</a>
+    <a class="more-link" href={href('projects', lang)}>{copy.home.projectsCta}</a>
   </div>
 </section>
 
-<section class="section home-preview">
+<section class="section home-preview home-light">
+  <div class="wrap split">
+    <div>
+      <p class="arede-label">{copy.home.conceptLabel}</p>
+      <h2 class="arede-h2" set:html={copy.home.conceptTitle} />
+    </div>
+    <div class="prose">
+      {copy.home.conceptBody.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="section home-preview home-light">
   <div class="wrap split">
     <div>
       <p class="arede-label">{copy.home.aboutLabel}</p>
@@ -133,12 +116,12 @@ const copy = getCopy(lang);
   </div>
 </section>
 
-<section class="section home-preview">
+<section class="section home-preview home-light">
   <div class="wrap">
     <p class="arede-label">{copy.home.contactLabel}</p>
     <h2 class="arede-h2" set:html={copy.home.contactTitle} />
     <p class="lead">{copy.contact.intro}</p>
-    <p style="margin-top: 1.6rem;">
+    <p class="cta-row">
       <a class="cta" href={href('contact', lang)}>{copy.home.contactCta}</a>
     </p>
   </div>

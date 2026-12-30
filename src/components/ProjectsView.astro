@@ -1,0 +1,45 @@
+---
+import MediaSlot from './MediaSlot.astro';
+import { getCopy } from '../lib/copy';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = getCopy(lang);
+const project = copy.projects.featured;
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="arede-label">{copy.projects.label}</p>
+    <h1 class="arede-h2">{copy.projects.title}</h1>
+    <p class="lead">{copy.projects.intro}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <article class="featured-work">
+      <div>
+        <p class="arede-label">{project.place}</p>
+        <h2>{project.name}</h2>
+        <p>{project.lead}</p>
+        {project.body.map((p) => <p>{p}</p>)}
+        <MediaSlot src={project.image} alt={project.imageAlt} />
+      </div>
+      <div class="facts facts-3">
+        {
+          project.facts.map((fact) => (
+            <div class="fact">
+              <b>{fact.value}</b>
+              <span>{fact.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </article>
+  </div>
+</section>

@@ -3,8 +3,7 @@ export type Lang = 'gl' | 'es';
 export type PageId =
   | 'home'
   | 'services'
-  | 'method'
-  | 'work'
+  | 'projects'
   | 'about'
   | 'contact'
   | 'thanks'
@@ -14,8 +13,7 @@ export type PageId =
 export const routes: Record<PageId, Record<Lang, string>> = {
   home: { gl: '/', es: '/es/' },
   services: { gl: '/que-facemos/', es: '/es/que-hacemos/' },
-  method: { gl: '/como-traballamos-4c/', es: '/es/como-trabajamos-4c/' },
-  work: { gl: '/traballos/', es: '/es/trabajos/' },
+  projects: { gl: '/proxectos/', es: '/es/proyectos/' },
   about: { gl: '/quen-somos/', es: '/es/quienes-somos/' },
   contact: { gl: '/contacto/', es: '/es/contacto/' },
   thanks: { gl: '/grazas/', es: '/es/gracias/' },
@@ -26,8 +24,7 @@ export const routes: Record<PageId, Record<Lang, string>> = {
 export const navPages: PageId[] = [
   'home',
   'services',
-  'method',
-  'work',
+  'projects',
   'about',
   'contact',
 ];

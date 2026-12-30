@@ -8,8 +8,7 @@ export const es: Copy = {
   nav: {
     home: 'Inicio',
     services: 'Qué hacemos',
-    method: 'Cómo trabajamos 4.C',
-    work: 'Trabajos',
+    projects: 'Proyectos',
     about: 'Quiénes somos',
     contact: 'Contacto',
   },
@@ -22,22 +21,16 @@ export const es: Copy = {
     home: {
       title: 'A Rede Comunicación · Mondariz-Balneario',
       description:
-        'Desde A Rede Comunicación acompaño a proyectos del rural gallego con la metodología 4.C. Mondariz-Balneario.',
+        'Desde A Rede Comunicación acompaño a proyectos del rural gallego. Mondariz-Balneario.',
     },
     services: {
       title: 'Qué hacemos · A Rede Comunicación',
       description:
-        'Estrategia, redes, redacción, carteles, vídeo, identidad, webs, lectura fácil y formación.',
+        'Estrategia, redes, redacción, diseño e impresión, vídeo, identidad, webs, lectura fácil, formación y eventos.',
     },
-    method: {
-      title: 'Cómo trabajamos 4.C · A Rede Comunicación',
-      description:
-        'Confianza, comprensión, colaboración y crecimiento. Comprender antes de proponer.',
-    },
-    work: {
-      title: 'Trabajos · A Rede Comunicación',
-      description:
-        'Muimenta Viva y otros trabajos de comunicación en el rural gallego.',
+    projects: {
+      title: 'Proyectos · A Rede Comunicación',
+      description: 'Proyectos de A Rede Comunicación.',
     },
     about: {
       title: 'Quiénes somos · A Rede Comunicación',
@@ -71,8 +64,7 @@ export const es: Copy = {
     line1: 'Todo signo',
     line2: 'vive en una',
     line3: 'red',
-    intro:
-      'Desde A Rede Comunicación acompaño a proyectos del rural gallego con la metodología 4.C. Formo parte de Muimenta Viva.',
+    intro: 'Desde A Rede Comunicación acompaño a proyectos del rural gallego.',
     cta: 'Hablemos',
     thread: {
       village: 'la aldea, la feria',
@@ -85,19 +77,15 @@ export const es: Copy = {
     conceptLabel: 'El nombre',
     conceptTitle: 'Un signo no vive <strong>solo</strong>.',
     conceptBody: [
-      'El nombre viene de la semiótica y de la teoría del signo de Peirce. Cada signo vive en una red infinita de signos.',
-      'La comunicación solo tiene sentido dentro de esa red: la aldea, la feria, el grupo de WhatsApp. Comunicar es construir sentido.',
+      'El nombre viene de la semiótica y de la teoría del signo de Peirce. Cada signo vive en una red de signos.',
+      'La comunicación solo tiene sentido dentro de esa red: la aldea, la feria, el grupo de WhatsApp.',
     ],
     servicesLabel: 'Qué hacemos',
     servicesTitle: 'El trabajo, en <strong>red</strong>.',
-    servicesCta: 'Ver qué hacemos',
-    methodLabel: 'Cómo trabajamos 4.C',
-    methodTitle: 'Cuatro pasos. Un <strong>principio</strong>.',
-    methodPrinciple: 'Comprender antes de proponer.',
-    methodCta: 'Ver el método 4.C',
-    workLabel: 'Trabajos',
-    workTitle: 'Muimenta <strong>Viva</strong>.',
-    workCta: 'Ver los trabajos',
+    servicesCta: 'Ver todos los servicios',
+    projectsLabel: 'Proyectos',
+    projectsTitle: 'Un proyecto con <strong>nombre</strong>.',
+    projectsCta: 'Ver el proyecto',
     aboutLabel: 'Quiénes somos',
     aboutTitle: 'El rural es un cuerpo <strong>vivo</strong>.',
     aboutCta: 'Saber más',
@@ -105,95 +93,78 @@ export const es: Copy = {
     contactTitle: 'Si tienes algo que <strong>contar</strong>.',
     contactCta: 'Hablemos',
   },
-  concept: {
-    label: 'El nombre',
-    title: 'Todo signo vive en una <strong>red</strong>.',
-    body: [
-      'El nombre A Rede viene de la semiótica y de la teoría del signo de Peirce. Un signo no se sostiene solo. Remite a otro, y ese a otro.',
-      'Cada signo vive en una red infinita de signos. La comunicación solo tiene sentido dentro de esa red.',
-      'En el rural esa red tiene nombres concretos: la aldea, la feria, el grupo de WhatsApp. Ahí se habla, se acuerda y se cuenta lo que pasa.',
-      'Comunicar es construir sentido. No es llenar un hueco. Es decir algo que se entienda en el lugar donde se dice.',
-    ],
-  },
   services: {
     label: 'Qué hacemos',
     title: 'Comunicar desde el <strong>lugar</strong>.',
-    intro:
-      'Desde A Rede Comunicación acompaño a proyectos del rural gallego. El trabajo cambia según el caso. Estas son las piezas.',
+    intro: 'Desde A Rede Comunicación acompaño a proyectos del rural gallego.',
+    delegate: 'Todos los servicios están pensados para delegar al 100%.',
     items: [
       {
         title: 'Estrategia de comunicación y planes de contenidos',
         text: 'Primero, qué hay que decir y a quién. Después, el plan.',
+        image: '',
+        imageAlt: '',
       },
       {
         title: 'Gestión de redes sociales',
-        text: 'Instagram, Facebook y LinkedIn. Publicar con sentido, no por costumbre.',
+        text: 'Instagram, Facebook y LinkedIn.',
+        image: '',
+        imageAlt: '',
       },
       {
         title: 'Redacción en gallego y en castellano',
         text: 'Textos claros, en la lengua que pida el proyecto.',
+        image: '',
+        imageAlt: '',
       },
       {
-        title: 'Carteles, cada uno único',
-        text: 'Cada cartel se hace para ese aviso, ese día y ese lugar.',
+        title: 'Diseño e impresión',
+        text: 'Diseño e impresión. Un servicio completo, del primer boceto a la pieza impresa.',
+        image: '',
+        imageAlt: '',
       },
       {
         title: 'Vídeo y reels',
         text: 'Imagen en movimiento para contar lo que un texto no llega a decir.',
+        image: '',
+        imageAlt: '',
       },
       {
         title: 'Identidad y logotipos',
         text: 'Una marca que se reconozca y que quepa en el territorio.',
+        image: '',
+        imageAlt: '',
       },
       {
         title: 'Webs y soporte web',
         text: 'Sitios claros. Y el acompañamiento después de publicarlos.',
+        image: '',
+        imageAlt: '',
       },
       {
         title: 'Comunicación en lectura fácil y accesible',
-        text: 'Para que la información llegue a más gente, sin dejar a nadie fuera.',
+        text: 'Para que la información llegue a más gente.',
+        image: '',
+        imageAlt: '',
       },
       {
         title: 'Formación y talleres',
-        text: 'Escritura creativa e IA aplicada. Aprender haciendo, en el propio contexto.',
+        text: 'Escritura creativa e IA aplicada.',
+        image: '',
+        imageAlt: '',
+      },
+      {
+        title: 'Eventos',
+        text: 'Comunicación y piezas para eventos.',
+        image: '',
+        imageAlt: '',
       },
     ],
   },
-  method: {
-    label: 'Cómo trabajamos 4.C',
-    title: 'Comprender antes de <strong>proponer</strong>.',
-    intro:
-      'La metodología 4.C ordena el trabajo. No es un eslogan. Es el orden en el que se hace.',
-    principleLabel: 'Principio',
-    principle: 'Comprender antes de proponer.',
-    steps: [
-      {
-        letter: 'C',
-        name: 'Confianza',
-        text: 'Escuchar y conocer a quien está detrás del proyecto.',
-      },
-      {
-        letter: 'C',
-        name: 'Comprensión',
-        text: 'Entender el contexto, el territorio y el público.',
-      },
-      {
-        letter: 'C',
-        name: 'Colaboración',
-        text: 'Construir el contenido con la clientela, no para ella.',
-      },
-      {
-        letter: 'C',
-        name: 'Crecimiento',
-        text: 'Medir, ajustar y crecer.',
-      },
-    ],
-  },
-  work: {
-    label: 'Trabajos',
-    title: 'Lo que se hizo, con <strong>nombre</strong>.',
-    intro:
-      'Cada trabajo nace de un lugar y de una gente. El caso principal es Muimenta Viva.',
+  projects: {
+    label: 'Proyectos',
+    title: 'Proyectos',
+    intro: 'El trabajo hecho, contado con calma.',
     featured: {
       name: 'Muimenta Viva',
       place: 'Carballeda de Avia, 2026',
@@ -204,54 +175,25 @@ export const es: Copy = {
       facts: [
         { value: '24', label: 'encuentros' },
         { value: '7', label: 'residencias' },
-        { value: '87', label: 'publicaciones' },
-        { value: '26', label: 'semanas' },
+        { value: '87', label: 'publicaciones en 26 semanas' },
       ],
+      image: '',
+      imageAlt: '',
     },
-    others: [
-      {
-        name: 'EVD Galicia',
-        text: 'Comunicación estratégica, redes sociales, campañas, carteles y lectura fácil.',
-      },
-      {
-        name: 'Fundación Eomaia',
-        text: 'Comunicación. El ciclo DELAS, para mujeres rurales del Condado-Paradanta. Los talleres de escritura creativa «O corpo rural» y «Fun feliz sen darme conta».',
-      },
-      {
-        name: 'Galicia Pultec',
-        text: 'Redes sociales, identidad y web.',
-      },
-      {
-        name: 'Lara Villaverde',
-        text: 'Comunicación y web para un estudio de interiorismo en Pontevedra.',
-      },
-      {
-        name: 'As Palliñas',
-        text: 'Comunicación para un bosque de creación artística en Crecente.',
-      },
-      {
-        name: 'Rural GPT',
-        text: 'Comunicación para formación rural en inteligencia artificial.',
-      },
-      {
-        name: 'Bricobas',
-        text: 'Textos para redes de una ferretería local.',
-      },
-    ],
-    imageNote: 'Espacio reservado para imágenes, cuando las haya.',
   },
   about: {
     label: 'Quiénes somos',
     title: 'A Rede empezó con una <strong>charla</strong>.',
     body: [
-      'A Rede empezó en 2020 con una charla sobre cómo los comercios locales podían seguir activos durante la pandemia. Fui invitando a las personas propietarias, puerta a puerta.',
-      'Lucía Fernández Abuchdid es Comunicación en A Rede. Es licenciada en Ciencias de la Comunicación por la Universidad de Buenos Aires, especializada en publicidad. Investigó cómo se construye el sentido en las redes sociales y dio clases en la universidad.',
-      'Es argentina y vive en Galicia. Forma parte de Muimenta Viva.',
-      'Su idea: el rural no es una idea romántica ni una España vaciada. Es un cuerpo vivo que respira, trabaja, sueña y crea.',
+      'A Rede empezó en 2020 con una charla sobre cómo los comercios locales podían seguir activos durante la pandemia. Fui puerta a puerta, invitando a las personas propietarias.',
+      'Soy Lucía Fernández Abuchdid, Comunicación en A Rede. Me licencié en Ciencias de la Comunicación en la Universidad de Buenos Aires, con especialidad en publicidad. Investigué cómo se construye el sentido en las redes sociales y di clases en la universidad.',
+      'Soy argentina y vivo en Galicia.',
+      'Mi idea: el rural no es una idea romántica ni una España vaciada. Es un cuerpo vivo que respira, trabaja, sueña y crea.',
     ],
     role: 'Comunicación en A Rede',
     name: 'Lucía Fernández Abuchdid',
-    portraitNote: 'Espacio reservado para un retrato, cuando lo haya.',
+    portrait: '',
+    portraitAlt: '',
   },
   contact: {
     label: 'Contacto',
@@ -300,8 +242,5 @@ export const es: Copy = {
     legal: 'Aviso legal',
     privacy: 'Privacidad',
     linkedin: 'LinkedIn',
-  },
-  media: {
-    addLater: 'Las imágenes podrán añadirse aquí.',
   },
 };

@@ -19,7 +19,7 @@ O correo e o teléfono só se amosan se teñen valor.
 
 ## Imaxes
 
-Aínda non hai fotografías. Os ocos `MediaSlot` están preparados para engadir `src` e `alt` cando existan.
+Cada servizo e o proxecto teñen un campo `image` baleiro. Cando haxa un exemplo, engade a ruta e o texto alternativo. Se o campo está baleiro, non se amosa nada.
 
 ## Desenvolvemento
 
