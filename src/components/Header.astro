@@ -1,0 +1,99 @@
+---
+import { getCopy } from '../lib/copy';
+import { href, navPages, type Lang, type PageId } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+}
+
+const { lang, page } = Astro.props;
+const copy = getCopy(lang);
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo-link" href={href('home', lang)}>
+      <img
+        src="/brand/logo-wordmark-tinta.svg"
+        alt="A Rede Comunicación"
+        width="224"
+        height="82"
+      />
+    </a>
+    <nav class="nav-desktop" aria-label={copy.langName}>
+      {
+        navPages.map((id) => (
+          <a href={href(id, lang)} aria-current={page === id ? 'page' : undefined}>
+            {copy.nav[id]}
+          </a>
+        ))
+      }
+      <div class="lang" role="navigation" aria-label={copy.langSwitch.label}>
+        <a href={href(page, 'gl')} hreflang="gl" aria-current={lang === 'gl' ? 'true' : undefined}>
+          {copy.langSwitch.gl}
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href={href(page, 'es')} hreflang="es-ES" aria-current={lang === 'es' ? 'true' : undefined}>
+          {copy.langSwitch.es}
+        </a>
+      </div>
+    </nav>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-mobil"
+      data-menu-toggle
+      data-open-label={copy.menu}
+      data-close-label={copy.closeMenu}
+    >
+      {copy.menu}
+    </button>
+  </div>
+  <div class="wrap nav-mobile" id="menu-mobil" data-menu hidden>
+    {
+      navPages.map((id) => (
+        <a href={href(id, lang)} aria-current={page === id ? 'page' : undefined}>
+          {copy.nav[id]}
+        </a>
+      ))
+    }
+    <div class="lang" role="navigation" aria-label={copy.langSwitch.label}>
+      <a href={href(page, 'gl')} hreflang="gl" aria-current={lang === 'gl' ? 'true' : undefined}>
+        {copy.langSwitch.gl}
+      </a>
+      <span aria-hidden="true">·</span>
+      <a href={href(page, 'es')} hreflang="es-ES" aria-current={lang === 'es' ? 'true' : undefined}>
+        {copy.langSwitch.es}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const menu = document.querySelector('[data-menu]');
+  if (toggle instanceof HTMLButtonElement && menu instanceof HTMLElement) {
+    const openLabel = toggle.dataset.openLabel ?? 'Menú';
+    const closeLabel = toggle.dataset.closeLabel ?? 'Pechar';
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('is-open', open);
+      menu.hidden = !open;
+      toggle.textContent = open ? closeLabel : openLabel;
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

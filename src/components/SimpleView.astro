@@ -1,0 +1,60 @@
+---
+import { getCopy } from '../lib/copy';
+import { href, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  kind: 'thanks' | 'legal' | 'privacy' | 'notFound';
+}
+
+const { lang, kind } = Astro.props;
+const copy = getCopy(lang);
+---
+
+{
+  kind === 'thanks' && (
+    <section class="page-hero">
+      <div class="wrap">
+        <h1 class="arede-h2" set:html={copy.thanks.title} />
+        <p class="lead">{copy.thanks.body}</p>
+        <a class="more-link" href={href('home', lang)}>{copy.thanks.back}</a>
+      </div>
+    </section>
+  )
+}
+
+{
+  kind === 'legal' && (
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="pending-banner">{copy.legal.pending}</p>
+        <h1 class="arede-h2">{copy.legal.title}</h1>
+        <p class="lead">{copy.legal.body}</p>
+      </div>
+    </section>
+  )
+}
+
+{
+  kind === 'privacy' && (
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="pending-banner">{copy.privacy.pending}</p>
+        <h1 class="arede-h2">{copy.privacy.title}</h1>
+        <p class="lead">{copy.privacy.body}</p>
+      </div>
+    </section>
+  )
+}
+
+{
+  kind === 'notFound' && (
+    <section class="page-hero">
+      <div class="wrap">
+        <h1 class="arede-h2" set:html={copy.notFound.title} />
+        <p class="lead">{copy.notFound.body}</p>
+        <a class="more-link" href={href('home', lang)}>{copy.notFound.back}</a>
+      </div>
+    </section>
+  )
+}

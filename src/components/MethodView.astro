@@ -1,0 +1,43 @@
+---
+import ThreadRule from './ThreadRule.astro';
+import { getCopy } from '../lib/copy';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = getCopy(lang);
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="arede-label">{copy.method.label}</p>
+    <h1 class="arede-h2" set:html={copy.method.title} />
+    <p class="lead">{copy.method.intro}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <ThreadRule />
+    <div class="method-grid">
+      {
+        copy.method.steps.map((step) => (
+          <article class="method-card">
+            <span class="letter">{step.letter}</span>
+            <div>
+              <h2>{step.name}</h2>
+              <p>{step.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <div class="principle">
+      <p class="arede-label">{copy.method.principleLabel}</p>
+      <p class="arede-subtitle"><strong>{copy.method.principle}</strong></p>
+    </div>
+  </div>
+</section>

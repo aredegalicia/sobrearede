@@ -1,0 +1,32 @@
+---
+import MediaSlot from './MediaSlot.astro';
+import { getCopy } from '../lib/copy';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = getCopy(lang);
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="arede-label">{copy.about.label}</p>
+    <h1 class="arede-h2" set:html={copy.about.title} />
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div class="prose">
+      {copy.about.body.map((p) => <p>{p}</p>)}
+      <div class="about-role">
+        <p class="name">{copy.about.name}</p>
+        <p>{copy.about.role}</p>
+      </div>
+    </div>
+    <MediaSlot note={copy.about.portraitNote} />
+  </div>
+</section>

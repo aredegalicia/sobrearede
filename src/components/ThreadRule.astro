@@ -1,0 +1,12 @@
+---
+interface Props {
+  light?: boolean;
+}
+
+const { light = false } = Astro.props;
+const src = light ? '/brand/sistema-fio-branco.svg' : '/brand/sistema-fio.svg';
+---
+
+<div class="thread-rule" aria-hidden="true">
+  <img src={src} alt="" width="920" height="160" />
+</div>

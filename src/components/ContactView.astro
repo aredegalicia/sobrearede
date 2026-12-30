@@ -1,0 +1,81 @@
+---
+import { site } from '../content/site';
+import { getCopy } from '../lib/copy';
+import { href, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = getCopy(lang);
+const action = href('thanks', lang);
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="arede-label">{copy.contact.label}</p>
+    <h1 class="arede-h2" set:html={copy.contact.title} />
+    <p class="lead">{copy.contact.intro}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap contact-grid">
+    <div>
+      <p>
+        <a href={site.linkedin} rel="noopener noreferrer">{copy.contact.linkedin}</a>
+      </p>
+      {site.email && (
+        <p>
+          {copy.contact.emailLabel}: <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      )}
+      {site.phone && (
+        <p>
+          {copy.contact.phoneLabel}: <a href={`tel:${site.phone}`}>{site.phone}</a>
+        </p>
+      )}
+      <p>{site.location}</p>
+    </div>
+    <form
+      class="form"
+      name={copy.contact.formName}
+      method="POST"
+      action={action}
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+    >
+      <input type="hidden" name="form-name" value={copy.contact.formName} />
+      <p class="hp">
+        <label>
+          {copy.contact.honeypot}
+          <input name="bot-field" />
+        </label>
+      </p>
+      <label>
+        {copy.contact.name}
+        <input type="text" name="name" autocomplete="name" required />
+      </label>
+      <label>
+        {copy.contact.email}
+        <input type="email" name="email" autocomplete="email" required />
+      </label>
+      <label>
+        {copy.contact.message}
+        <textarea name="message" required></textarea>
+      </label>
+      <label class="consent">
+        <input type="checkbox" name="privacy" value="yes" required />
+        <span>
+          {copy.contact.privacy}
+          {' '}
+          <a href={href('privacy', lang)}>{copy.contact.privacyLink}</a>
+        </span>
+      </label>
+      <div>
+        <button class="cta" type="submit">{copy.contact.submit}</button>
+      </div>
+    </form>
+  </div>
+</section>

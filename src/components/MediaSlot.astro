@@ -1,0 +1,19 @@
+---
+interface Props {
+  src?: string;
+  alt?: string;
+  note: string;
+}
+
+const { src, alt = '', note } = Astro.props;
+---
+
+<figure class="media-slot">
+  {
+    src ? (
+      <img src={src} alt={alt} />
+    ) : (
+      <figcaption>{note}</figcaption>
+    )
+  }
+</figure>

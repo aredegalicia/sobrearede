@@ -1,0 +1,34 @@
+---
+import { site } from '../content/site';
+import { getCopy } from '../lib/copy';
+import { href, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = getCopy(lang);
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a href={href('home', lang)}>
+      <img
+        class="footer-logo"
+        src="/brand/logo-principal-tinta.svg"
+        alt="A Rede Comunicación"
+        width="280"
+        height="133"
+      />
+    </a>
+    <div class="footer-meta">
+      <span>{copy.footer.place}</span>
+      <a href={site.linkedin} rel="noopener noreferrer">{copy.footer.linkedin}</a>
+      {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+      {site.phone && <a href={`tel:${site.phone}`}>{site.phone}</a>}
+      <a href={href('legal', lang)}>{copy.footer.legal}</a>
+      <a href={href('privacy', lang)}>{copy.footer.privacy}</a>
+    </div>
+  </div>
+</footer>
