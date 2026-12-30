@@ -631,6 +631,64 @@ a {
   padding: clamp(1.8rem, 4vw, 3rem) 0 0.4rem;
 }
 
+.page-hero-tight {
+  padding-bottom: 0;
+}
+
+.section-tight {
+  padding-top: 1.2rem;
+}
+
+.delegate-line {
+  display: inline-block;
+  margin: 1rem 0 0;
+  padding: 0.7rem 1rem;
+  background: var(--arede-aqua);
+  color: var(--arede-tinta);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.service-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.service-group {
+  min-height: 190px;
+  padding: clamp(1.3rem, 2.4vw, 2rem);
+  border-radius: 28px;
+  color: var(--arede-tinta);
+}
+
+.service-group.is-aqua {
+  background: var(--arede-aqua);
+}
+
+.service-group.is-celeste {
+  background: var(--arede-celeste);
+}
+
+.service-group h2,
+.service-group h3 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.service-group p {
+  margin: 0;
+  max-width: 28ch;
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
 .page-hero h1 {
   max-width: 14ch;
 }
@@ -652,7 +710,8 @@ a {
   .split,
   .featured-work,
   .contact-grid,
-  .footer-inner {
+  .footer-inner,
+  .service-groups {
     grid-template-columns: 1fr;
   }
 

@@ -1,6 +1,7 @@
 ---
 import HeroVisual from './HeroVisual.astro';
 import MediaSlot from './MediaSlot.astro';
+import ServiceGroups from './ServiceGroups.astro';
 import ThreadRule from './ThreadRule.astro';
 import { getCopy } from '../lib/copy';
 import { href, type Lang } from '../lib/i18n';
@@ -41,21 +42,8 @@ const project = copy.projects.featured;
     <ThreadRule />
     <p class="arede-label">{copy.home.servicesLabel}</p>
     <h2 class="arede-h2" set:html={copy.home.servicesTitle} />
-    <p class="lead">{copy.services.delegate}</p>
-    <ol class="service-list">
-      {
-        copy.services.items.map((item, i) => (
-          <li>
-            <span class="service-index">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <MediaSlot src={item.image} alt={item.imageAlt} />
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+    <p class="delegate-line">{copy.services.delegate}</p>
+    <ServiceGroups lang={lang} />
     <a class="more-link" href={href('services', lang)}>{copy.home.servicesCta}</a>
   </div>
 </section>

@@ -1,6 +1,5 @@
 ---
-import MediaSlot from './MediaSlot.astro';
-import ThreadRule from './ThreadRule.astro';
+import ServiceGroups from './ServiceGroups.astro';
 import { getCopy } from '../lib/copy';
 import type { Lang } from '../lib/i18n';
 
@@ -12,31 +11,17 @@ const { lang } = Astro.props;
 const copy = getCopy(lang);
 ---
 
-<section class="page-hero">
+<section class="page-hero page-hero-tight">
   <div class="wrap">
     <p class="arede-label">{copy.services.label}</p>
     <h1 class="arede-h2" set:html={copy.services.title} />
     <p class="lead">{copy.services.intro}</p>
-    <p class="lead">{copy.services.delegate}</p>
+    <p class="delegate-line">{copy.services.delegate}</p>
   </div>
 </section>
 
-<section class="section">
+<section class="section section-tight">
   <div class="wrap">
-    <ThreadRule />
-    <ol class="service-list">
-      {
-        copy.services.items.map((item, i) => (
-          <li>
-            <span class="service-index">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h2>{item.title}</h2>
-              <p>{item.text}</p>
-              <MediaSlot src={item.image} alt={item.imageAlt} />
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+    <ServiceGroups lang={lang} detailed heading="h2" />
   </div>
 </section>

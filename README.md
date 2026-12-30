@@ -19,7 +19,7 @@ O correo e o teléfono só se amosan se teñen valor.
 
 ## Imaxes
 
-Cada servizo e o proxecto teñen un campo `image` baleiro. Cando haxa un exemplo, engade a ruta e o texto alternativo. Se o campo está baleiro, non se amosa nada.
+Cada grupo de servizos e o proxecto teñen un campo `image` baleiro. Cando haxa un exemplo, engade a ruta e o texto alternativo. Se o campo está baleiro, non se amosa nada.
 
 ## Desenvolvemento
 

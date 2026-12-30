@@ -26,7 +26,7 @@ export const es: Copy = {
     services: {
       title: 'Qué hacemos · A Rede Comunicación',
       description:
-        'Estrategia, redes, redacción, diseño e impresión, vídeo, identidad, webs, lectura fácil, formación y eventos.',
+        'Estrategia y contenidos, redes y vídeo, diseño, impresión y web, eventos y formación.',
     },
     projects: {
       title: 'Proyectos · A Rede Comunicación',
@@ -98,64 +98,35 @@ export const es: Copy = {
     title: 'Comunicar desde el <strong>lugar</strong>.',
     intro: 'Desde A Rede Comunicación acompaño a proyectos del rural gallego.',
     delegate: 'Todos los servicios están pensados para delegar al 100%.',
-    items: [
+    groups: [
       {
-        title: 'Estrategia de comunicación y planes de contenidos',
-        text: 'Primero, qué hay que decir y a quién. Después, el plan.',
+        title: 'Estrategia y contenidos',
+        line: 'Estrategia, planes de contenidos, redacción en gallego y castellano, y lectura fácil.',
+        detail:
+          'Estrategia de comunicación y planes de contenidos. Redacción en gallego y en castellano. Comunicación en lectura fácil y accesible.',
         image: '',
         imageAlt: '',
       },
       {
-        title: 'Gestión de redes sociales',
-        text: 'Instagram, Facebook y LinkedIn.',
+        title: 'Redes y vídeo',
+        line: 'Gestión de redes sociales, vídeo y reels.',
+        detail:
+          'Gestión de redes sociales en Instagram, Facebook y LinkedIn. Vídeo y reels.',
         image: '',
         imageAlt: '',
       },
       {
-        title: 'Redacción en gallego y en castellano',
-        text: 'Textos claros, en la lengua que pida el proyecto.',
+        title: 'Diseño, impresión y web',
+        line: 'Identidad y logotipos, diseño e impresión, webs y soporte.',
+        detail:
+          'Identidad y logotipos. Diseño e impresión, un servicio completo del boceto a la pieza impresa. Webs y soporte web.',
         image: '',
         imageAlt: '',
       },
       {
-        title: 'Diseño e impresión',
-        text: 'Diseño e impresión. Un servicio completo, del primer boceto a la pieza impresa.',
-        image: '',
-        imageAlt: '',
-      },
-      {
-        title: 'Vídeo y reels',
-        text: 'Imagen en movimiento para contar lo que un texto no llega a decir.',
-        image: '',
-        imageAlt: '',
-      },
-      {
-        title: 'Identidad y logotipos',
-        text: 'Una marca que se reconozca y que quepa en el territorio.',
-        image: '',
-        imageAlt: '',
-      },
-      {
-        title: 'Webs y soporte web',
-        text: 'Sitios claros. Y el acompañamiento después de publicarlos.',
-        image: '',
-        imageAlt: '',
-      },
-      {
-        title: 'Comunicación en lectura fácil y accesible',
-        text: 'Para que la información llegue a más gente.',
-        image: '',
-        imageAlt: '',
-      },
-      {
-        title: 'Formación y talleres',
-        text: 'Escritura creativa e IA aplicada.',
-        image: '',
-        imageAlt: '',
-      },
-      {
-        title: 'Eventos',
-        text: 'Comunicación y piezas para eventos.',
+        title: 'Eventos y formación',
+        line: 'Eventos, y talleres de escritura creativa e IA aplicada.',
+        detail: 'Eventos. Talleres de escritura creativa e IA aplicada.',
         image: '',
         imageAlt: '',
       },
