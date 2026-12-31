@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 730" fill="none">
+<defs><clipPath id="hero-panel"><rect x="0" y="0" width="580" height="730" rx="28"/></clipPath></defs>
+<g clip-path="url(#hero-panel)">
+<rect x="0" y="0" width="580" height="730" fill="#85CED1"/>
+<path d="M0 548 C 170 500, 400 496, 580 534 L580 730 L0 730 Z" fill="#6CACE4"/>
+</g>
+<path d="M 108 100 C 108 218, 190 288, 292 286 C 402 284, 474 214, 440 158 C 408 106, 322 142, 302 206 C 278 284, 108 310, 108 414 C 108 544, 474 484, 474 632" stroke="#1C1B1A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="108" cy="100" r="15" fill="#FFFFFF" stroke="#1C1B1A" stroke-width="5"/>
+<circle cx="108" cy="414" r="15" fill="#FFFFFF" stroke="#1C1B1A" stroke-width="5"/>
+<circle cx="474" cy="632" r="16" fill="#B90716"/>
+</svg>

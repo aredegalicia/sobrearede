@@ -1,0 +1,134 @@
+@font-face {
+  font-family: "Raleway";
+  src: url("/fonts/Raleway-VariableFont_wght.woff2") format("woff2"),
+    url("/fonts/Raleway-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Raleway";
+  src: url("/fonts/Raleway-Italic-VariableFont_wght.woff2") format("woff2"),
+    url("/fonts/Raleway-Italic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --arede-branco: #FFFFFF;
+  --arede-tinta: #1C1B1A;
+  --arede-aqua: #85CED1;
+  --arede-celeste: #6CACE4;
+  --arede-azul: var(--arede-aqua);
+  --arede-azul-texto: #1C1B1A;
+
+  --arede-vermello: #B90716;
+  --arede-gris: #C7BDBB;
+  --arede-gris-texto: #6E6360;
+  --arede-gris-claro: #EEEAE8;
+
+  --arede-font: "Raleway", Arial, sans-serif;
+
+  --arede-display-size: clamp(3.25rem, 2rem + 5.5vw, 8rem);
+  --arede-display-light: 200;
+  --arede-display-heavy: 800;
+  --arede-display-lh: 0.94;
+  --arede-display-tracking: -0.045em;
+
+  --arede-h2-size: clamp(2.25rem, 1.6rem + 3vw, 4.5rem);
+  --arede-h2-lh: 1;
+
+  --arede-subtitle-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+  --arede-subtitle-weight: 300;
+  --arede-subtitle-lh: 1.3;
+
+  --arede-body-size: 1.125rem;
+  --arede-body-weight: 400;
+  --arede-body-lh: 1.65;
+
+  --arede-label-size: 0.8125rem;
+  --arede-label-weight: 600;
+  --arede-label-tracking: 0.14em;
+
+  --arede-space-1: 8px;
+  --arede-space-2: 16px;
+  --arede-space-3: 24px;
+  --arede-space-4: 40px;
+  --arede-space-5: 64px;
+  --arede-space-6: 96px;
+  --arede-space-7: 144px;
+  --arede-gutter: clamp(20px, 5vw, 80px);
+  --arede-max: 1440px;
+  --arede-line: 1px solid var(--arede-gris);
+}
+
+body {
+  margin: 0;
+  background: var(--arede-branco);
+  color: var(--arede-tinta);
+  font-family: var(--arede-font);
+  font-size: var(--arede-body-size);
+  font-weight: var(--arede-body-weight);
+  line-height: var(--arede-body-lh);
+  -webkit-font-smoothing: antialiased;
+}
+
+.arede-display, .arede-h2 {
+  font-family: var(--arede-font);
+  font-weight: var(--arede-display-light);
+  margin: 0;
+}
+.arede-display {
+  font-size: var(--arede-display-size);
+  line-height: var(--arede-display-lh);
+  letter-spacing: var(--arede-display-tracking);
+}
+.arede-h2 {
+  font-size: var(--arede-h2-size);
+  line-height: var(--arede-h2-lh);
+  letter-spacing: -0.035em;
+}
+.arede-display strong, .arede-h2 strong {
+  font-weight: var(--arede-display-heavy);
+}
+.arede-subtitle {
+  font-size: var(--arede-subtitle-size);
+  font-weight: var(--arede-subtitle-weight);
+  line-height: var(--arede-subtitle-lh);
+  letter-spacing: -0.015em;
+}
+.arede-body {
+  font-size: var(--arede-body-size);
+  font-weight: var(--arede-body-weight);
+  line-height: var(--arede-body-lh);
+  max-width: 62ch;
+}
+.arede-label {
+  font-size: var(--arede-label-size);
+  font-weight: var(--arede-label-weight);
+  line-height: 1.4;
+  letter-spacing: var(--arede-label-tracking);
+  text-transform: uppercase;
+}
+.arede-smallcaps {
+  font-feature-settings: "smcp" 1, "c2sc" 1;
+  font-weight: var(--arede-label-weight);
+  letter-spacing: 0.1em;
+}
+
+:root {
+  --arede-font-logo: "Raleway", Arial, sans-serif;
+  --arede-logo-weight: 600;
+}
+
+.arede-fondo-aqua { background: var(--arede-aqua); color: var(--arede-tinta); }
+.arede-fondo-celeste { background: var(--arede-celeste); color: var(--arede-tinta); }
+.arede-resaltado-aqua, .arede-resaltado-celeste {
+  color: var(--arede-tinta);
+  padding: .02em .16em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.arede-resaltado-aqua { background: var(--arede-aqua); }
+.arede-resaltado-celeste { background: var(--arede-celeste); }

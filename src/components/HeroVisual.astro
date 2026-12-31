@@ -1,0 +1,77 @@
+---
+import { getCopy } from '../lib/copy';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = getCopy(lang);
+---
+
+<div class="hero-visual">
+  <div class="hero-panel">
+    <svg class="thread-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 730" fill="none" aria-hidden="true">
+      <defs>
+        <clipPath id={`hero-panel-${lang}`}>
+          <rect x="0" y="0" width="580" height="730" rx="28"></rect>
+        </clipPath>
+      </defs>
+      <g clip-path={`url(#hero-panel-${lang})`}>
+        <rect x="0" y="0" width="580" height="730" fill="#85CED1"></rect>
+        <path d="M0 548 C 170 500, 400 496, 580 534 L580 730 L0 730 Z" fill="#6CACE4"></path>
+      </g>
+      <path
+        class="thread-draw"
+        d="M 108 100 C 108 218, 190 288, 292 286 C 402 284, 474 214, 440 158 C 408 106, 322 142, 302 206 C 278 284, 108 310, 108 414 C 108 544, 430 500, 474 632 L 474 648"
+        stroke="#1C1B1A"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+      <circle cx="108" cy="100" r="15" fill="#FFFFFF" stroke="#1C1B1A" stroke-width="5"></circle>
+      <circle cx="108" cy="414" r="15" fill="#FFFFFF" stroke="#1C1B1A" stroke-width="5"></circle>
+      <circle cx="474" cy="632" r="16" fill="#B90716"></circle>
+    </svg>
+    <p class="hero-word village">{copy.hero.thread.village}</p>
+    <p class="hero-word crafts">{copy.hero.thread.crafts}</p>
+    <p class="hero-word ideas">{copy.hero.thread.ideas}</p>
+  </div>
+  <p class="hero-caption">{copy.hero.domain}</p>
+</div>
+
+<script>
+  const paths = document.querySelectorAll('.thread-draw');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  paths.forEach((node) => {
+    if (!(node instanceof SVGPathElement)) return;
+    const length = node.getTotalLength();
+    const finish = () => {
+      node.style.strokeDasharray = 'none';
+      node.style.strokeDashoffset = '0';
+      node.classList.add('is-drawn');
+    };
+
+    if (reduce || !length) {
+      finish();
+      return;
+    }
+
+    node.style.strokeDasharray = String(length);
+    node.style.strokeDashoffset = String(length);
+    node.getBoundingClientRect();
+    node.style.transition = 'stroke-dashoffset 1.8s ease';
+    node.style.strokeDashoffset = '0';
+
+    const timer = window.setTimeout(finish, 2000);
+    node.addEventListener(
+      'transitionend',
+      () => {
+        window.clearTimeout(timer);
+        finish();
+      },
+      { once: true },
+    );
+  });
+</script>

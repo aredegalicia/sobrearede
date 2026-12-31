@@ -1,0 +1,672 @@
+---
+import { Image } from 'astro:assets';
+import { getMuimenta } from '../content/muimenta';
+import {
+  captionFromFile,
+  muimentaPhoto,
+  photosForSlide,
+} from '../lib/muimenta-photos';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const report = getMuimenta(lang);
+const cover = muimentaPhoto('diapo01_01_Muimenta_de_noite_vista_desde_o_dron.jpg');
+
+function slicePhotos(slide: string, from: number, to: number): string[] {
+  return photosForSlide(slide).slice(from, to);
+}
+---
+
+<article class="report">
+  <header class="report-cover">
+    <Image
+      class="report-cover-image"
+      src={cover}
+      alt={lang === 'gl' ? 'Muimenta de noite, vista desde o dron' : 'Muimenta de noche, vista desde el dron'}
+      widths={[720, 1200, 1600]}
+      sizes="100vw"
+      format="webp"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="report-cover-copy">
+      <p class="report-kicker">{report.kicker}</p>
+      <h1>{report.title}</h1>
+      <p class="report-subtitle">{report.subtitle}</p>
+      <p class="report-place">{report.place}</p>
+      <ul class="report-stats">
+        {
+          report.stats.map((stat) => (
+            <li>
+              <b>{stat.value}</b>
+              <span>{stat.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="report-credit">{report.photoCredit}</p>
+      <p class="report-credit">{report.credit}</p>
+    </div>
+  </header>
+
+  <nav class="report-toc wrap" aria-label={report.tocLabel}>
+    <p class="arede-label">{report.tocLabel}</p>
+    <ol>
+      {
+        report.sections.map((section) => (
+          <li>
+            <a href={`#${section.id}`}>{section.label}</a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <section class="report-section" id="partida">
+    <div class="wrap">
+      <p class="arede-label">{report.start.kicker}</p>
+      <h2>{report.start.title}</h2>
+      <div class="report-split">
+        <div>
+          <h3>{report.start.soughtTitle}</h3>
+          <p class="report-lead">{report.start.sought}</p>
+          <p>{report.start.connector}</p>
+          <p class="report-source">{report.start.source}</p>
+        </div>
+        <figure>
+          <Image
+            src={muimentaPhoto('diapo02_01_Primeira_visita_a_Muimenta.jpg')}
+            alt={report.start.visitCaption}
+            widths={[480, 900]}
+            sizes="(max-width: 800px) 100vw, 46vw"
+            format="webp"
+            loading="lazy"
+          />
+          <figcaption>{report.start.visitCaption}</figcaption>
+        </figure>
+      </div>
+      <div class="report-gallery report-gallery-3">
+        {
+          photosForSlide('02')
+            .filter((file) => !file.includes('Primeira_visita'))
+            .map((file) => (
+              <figure>
+                <Image
+                  src={muimentaPhoto(file)}
+                  alt={captionFromFile(file, report.start.soughtTitle)}
+                  widths={[400, 800]}
+                  sizes="(max-width: 800px) 100vw, 30vw"
+                  format="webp"
+                  loading="lazy"
+                />
+                <figcaption>{captionFromFile(file, report.start.soughtTitle)}</figcaption>
+              </figure>
+            ))
+        }
+      </div>
+
+      <p class="arede-label report-follow">{report.start.modelKicker}</p>
+      <h2>{report.start.modelTitle}</h2>
+      <p class="report-lead">{report.start.modelLead}</p>
+      <div class="report-pillars">
+        {
+          report.start.pillars.map((pillar) => (
+            <article>
+              {pillar.image && (
+                <Image
+                  src={muimentaPhoto(pillar.image)}
+                  alt={pillar.title}
+                  widths={[400, 800]}
+                  sizes="(max-width: 800px) 100vw, 30vw"
+                  format="webp"
+                  loading="lazy"
+                />
+              )}
+              <h3>{pillar.title}</h3>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section report-tint" id="encargo">
+    <div class="wrap">
+      <p class="arede-label">{report.brief.kicker}</p>
+      <h2>{report.brief.title}</h2>
+      <div class="report-compare" role="table">
+        <div class="report-compare-head" role="row">
+          <span>{report.brief.asked}</span>
+          <span>{report.brief.done}</span>
+        </div>
+        {
+          report.brief.rows.map((row) => (
+            <div class="report-compare-row" role="row">
+              <span>{row.asked}</span>
+              <strong>{row.done}</strong>
+            </div>
+          ))
+        }
+      </div>
+      <div class="report-gallery report-gallery-2">
+        {
+          photosForSlide('04').map((file) => (
+            <figure>
+              <Image
+                src={muimentaPhoto(file)}
+                alt={captionFromFile(file, report.brief.title)}
+                widths={[480, 900]}
+                sizes="(max-width: 800px) 100vw, 46vw"
+                format="webp"
+                loading="lazy"
+              />
+              <figcaption>{captionFromFile(file, report.brief.title)}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section" id="tempo">
+    <div class="wrap">
+      <p class="arede-label">{report.timeline.kicker}</p>
+      <h2>{report.timeline.title}</h2>
+      <div class="report-months">
+        {
+          report.timeline.months.map((month) => (
+            <article>
+              {month.slidePhoto && (
+                <Image
+                  src={muimentaPhoto(month.slidePhoto)}
+                  alt={month.name}
+                  widths={[360, 720]}
+                  sizes="(max-width: 800px) 100vw, 22vw"
+                  format="webp"
+                  loading="lazy"
+                />
+              )}
+              <h3>{month.name}</h3>
+              <ul>
+                {month.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section" id="encontros">
+    <div class="wrap">
+      <p class="arede-label">{report.encounters.kicker}</p>
+      <h2>{report.encounters.title}</h2>
+      <p class="report-lead">{report.encounters.lead}</p>
+      {
+        report.encounters.items.map((event) => (
+          <article class="report-event">
+            <p class="report-date">{event.date}</p>
+            <h3>{event.title}</h3>
+            {event.lines.map((line) => (
+              <p>{line}</p>
+            ))}
+            <div class="report-gallery">
+              {slicePhotos(event.slide, event.from, event.to).map((file) => (
+                <figure>
+                  <Image
+                    src={muimentaPhoto(file)}
+                    alt={captionFromFile(file, event.title)}
+                    widths={[360, 720]}
+                    sizes="(max-width: 700px) 100vw, 30vw"
+                    format="webp"
+                    loading="lazy"
+                  />
+                  <figcaption>{captionFromFile(file, event.title)}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="report-section report-tint" id="residencias">
+    <div class="wrap">
+      <p class="arede-label">{report.residencies.kicker}</p>
+      <h2>{report.residencies.title}</h2>
+      <p class="report-lead">{report.residencies.lead}</p>
+      <div class="report-people">
+        {
+          report.residencies.people.map((person) => (
+            <figure>
+              {person.image ? (
+                <Image
+                  src={muimentaPhoto(person.image)}
+                  alt={person.name}
+                  widths={[360, 720]}
+                  sizes="(max-width: 700px) 100vw, 22vw"
+                  format="webp"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="report-missing">{person.name}</div>
+              )}
+              <figcaption>{person.name}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      <div class="report-host">
+        <p class="arede-label">{report.residencies.hostKicker}</p>
+        <h2>{report.residencies.hostTitle}</h2>
+        <p class="report-lead">{report.residencies.hostBody}</p>
+        <p class="report-flow">{report.residencies.hostFlow}</p>
+        <p>{report.residencies.hostCredit}</p>
+        <p class="report-note">{report.residencies.hostNote}</p>
+        <div class="report-gallery report-gallery-3">
+          {
+            photosForSlide('20').map((file) => (
+              <figure>
+                <Image
+                  src={muimentaPhoto(file)}
+                  alt={captionFromFile(file, report.residencies.hostTitle)}
+                  widths={[400, 800]}
+                  sizes="(max-width: 800px) 100vw, 30vw"
+                  format="webp"
+                  loading="lazy"
+                />
+                <figcaption>{captionFromFile(file, report.residencies.hostTitle)}</figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+
+      <h3>{report.residencies.tableTitle}</h3>
+      <div class="report-table-wrap">
+        <table class="report-table">
+          <thead>
+            <tr>
+              {report.residencies.tableHead.map((cell) => <th>{cell}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              report.residencies.table.map((row) => (
+                <tr>
+                  {row.map((cell) => <td>{cell}</td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section" id="vecinanza">
+    <div class="wrap">
+      <p class="arede-label">{report.neighbors.kicker}</p>
+      <h2>{report.neighbors.lifeTitle}</h2>
+      <div class="report-gallery">
+        {
+          report.neighbors.moments.map((moment) => (
+            <figure>
+              <Image
+                src={muimentaPhoto(moment.image)}
+                alt={moment.label}
+                widths={[360, 720]}
+                sizes="(max-width: 700px) 100vw, 30vw"
+                format="webp"
+                loading="lazy"
+              />
+              <figcaption>{moment.label}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+
+      <h2 class="report-follow">{report.neighbors.feastTitle}</h2>
+      {report.neighbors.feastBody.map((line) => <p>{line}</p>)}
+      <p class="report-note">{report.neighbors.feastNote}</p>
+      <div class="report-gallery">
+        {
+          photosForSlide('23').map((file) => (
+            <figure>
+              <Image
+                src={muimentaPhoto(file)}
+                alt={captionFromFile(file, report.neighbors.feastCaption)}
+                widths={[360, 720]}
+                sizes="(max-width: 700px) 100vw, 30vw"
+                format="webp"
+                loading="lazy"
+              />
+              <figcaption>{captionFromFile(file, report.neighbors.feastCaption)}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section report-tint" id="enlaces">
+    <div class="wrap">
+      <p class="arede-label">{report.links.kicker}</p>
+      <h2>{report.links.title}</h2>
+      <p class="report-lead">{report.links.lead}</p>
+      <div class="report-people">
+        {
+          report.links.people.map((person) => (
+            <figure>
+              {person.image && (
+                <Image
+                  src={muimentaPhoto(person.image)}
+                  alt={person.name}
+                  widths={[320, 640]}
+                  sizes="(max-width: 700px) 50vw, 22vw"
+                  format="webp"
+                  loading="lazy"
+                />
+              )}
+              <figcaption>{person.name}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <h3>{report.links.coworkTitle}</h3>
+      <p>{report.links.coworkBody}</p>
+      <div class="report-gallery report-gallery-3">
+        {
+          photosForSlide('25').map((file) => (
+            <figure>
+              <Image
+                src={muimentaPhoto(file)}
+                alt={captionFromFile(file, report.links.coworkTitle)}
+                widths={[400, 800]}
+                sizes="(max-width: 800px) 100vw, 30vw"
+                format="webp"
+                loading="lazy"
+              />
+              <figcaption>{captionFromFile(file, report.links.coworkTitle)}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section" id="prensa">
+    <div class="wrap">
+      <p class="arede-label">{report.press.kicker}</p>
+      <h2>{report.press.earlyTitle}</h2>
+      <div class="report-press">
+        {
+          report.press.early.map((item) => (
+            <figure>
+              {item.image && (
+                <Image
+                  src={muimentaPhoto(item.image)}
+                  alt={`${item.outlet}: ${item.headline}`}
+                  widths={[400, 800]}
+                  sizes="(max-width: 800px) 100vw, 30vw"
+                  format="webp"
+                  loading="lazy"
+                />
+              )}
+              <figcaption>
+                <span>{item.date} · {item.outlet}</span>
+                <q>{item.headline.replace(/^«|»$/g, '')}</q>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="report-note">{report.press.earlyAlso}</p>
+
+      <h2 class="report-follow">{report.press.lateTitle}</h2>
+      <blockquote class="report-quote">
+        <p>{report.press.tvTitle}</p>
+        <p>{report.press.tvHeadline}</p>
+        <p class="report-note">{report.press.tvNote}</p>
+      </blockquote>
+      {
+        photosForSlide('27')
+          .filter((file) => file.includes('prensa_setembro'))
+          .map((file) => (
+            <figure class="report-wide">
+              <Image
+                src={muimentaPhoto(file)}
+                alt={report.press.lateTitle}
+                widths={[640, 1200]}
+                sizes="100vw"
+                format="webp"
+                loading="lazy"
+              />
+            </figure>
+          ))
+      }
+      <div class="report-press">
+        {
+          report.press.late.map((item) => (
+            <figure>
+              {item.image && (
+                <Image
+                  src={muimentaPhoto(item.image)}
+                  alt={`${item.outlet}: ${item.headline}`}
+                  widths={[400, 800]}
+                  sizes="(max-width: 800px) 100vw, 30vw"
+                  format="webp"
+                  loading="lazy"
+                />
+              )}
+              <figcaption>
+                <span>{item.date} · {item.outlet}</span>
+                <q>{item.headline.replace(/^«|»$/g, '')}</q>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="report-note">{report.press.lateAlso}</p>
+    </div>
+  </section>
+
+  <section class="report-section report-tint" id="xestions">
+    <div class="wrap">
+      <p class="arede-label">{report.care.kicker}</p>
+      <h2>{report.care.title}</h2>
+      <p class="report-lead">{report.care.lead}</p>
+      <ul class="report-tasks">
+        {report.care.tasks.map((task) => <li>{task}</li>)}
+      </ul>
+      <div class="report-gallery report-gallery-3">
+        {
+          photosForSlide('28').map((file) => (
+            <figure>
+              <Image
+                src={muimentaPhoto(file)}
+                alt={captionFromFile(file, report.care.title)}
+                widths={[400, 800]}
+                sizes="(max-width: 800px) 100vw, 30vw"
+                format="webp"
+                loading="lazy"
+              />
+              <figcaption>{captionFromFile(file, report.care.title)}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section" id="deseño">
+    <div class="wrap">
+      <p class="arede-label">{report.design.kicker}</p>
+      <h2>{report.design.title}</h2>
+      {report.design.body.map((line) => <p>{line}</p>)}
+      <div class="report-gallery report-gallery-3">
+        {
+          photosForSlide('29').map((file) => (
+            <figure>
+              <Image
+                src={muimentaPhoto(file)}
+                alt={captionFromFile(file, report.design.title)}
+                widths={[400, 800]}
+                sizes="(max-width: 800px) 100vw, 30vw"
+                format="webp"
+                loading="lazy"
+              />
+              <figcaption>{captionFromFile(file, report.design.title)}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <h3 class="report-follow">{report.design.socialTitle}</h3>
+      <p class="report-source">{report.design.socialNote}</p>
+      <ul class="report-stats report-stats-ink">
+        {
+          report.design.social.map((stat) => (
+            <li>
+              <b>{stat.value}</b>
+              <span>{stat.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="report-gallery report-gallery-2">
+        {
+          photosForSlide('30').map((file) => (
+            <figure>
+              <Image
+                src={muimentaPhoto(file)}
+                alt={report.design.socialTitle}
+                widths={[400, 800]}
+                sizes="(max-width: 800px) 100vw, 46vw"
+                format="webp"
+                loading="lazy"
+              />
+              <figcaption>{captionFromFile(file, report.design.socialTitle)}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section report-tint" id="visibilidade">
+    <div class="wrap">
+      <p class="arede-label">{report.visibility.kicker}</p>
+      <h2>{report.visibility.title}</h2>
+      <p class="report-lead">{report.visibility.body}</p>
+      <div class="report-cards">
+        {
+          report.visibility.items.map((item) => (
+            <article>
+              <h3>{item.title}</h3>
+              <p>{item.note}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section" id="retorno">
+    <div class="wrap">
+      <p class="arede-label">{report.returns.kicker}</p>
+      <h2>{report.returns.title}</h2>
+      <p class="report-lead">{report.returns.lead}</p>
+      <div class="report-cards">
+        {
+          report.returns.cards.map((card) => (
+            <article>
+              {card.image && (
+                <Image
+                  src={muimentaPhoto(card.image)}
+                  alt={card.title}
+                  widths={[400, 800]}
+                  sizes="(max-width: 800px) 100vw, 30vw"
+                  format="webp"
+                  loading="lazy"
+                />
+              )}
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="report-section report-tint" id="impacto">
+    <div class="wrap">
+      <p class="arede-label">{report.impact.kicker}</p>
+      <h2>{report.impact.title}</h2>
+      <div class="report-cards">
+        {
+          report.impact.items.map((item) => (
+            <article>
+              {item.image && (
+                <Image
+                  src={muimentaPhoto(item.image)}
+                  alt={item.name}
+                  widths={[400, 800]}
+                  sizes="(max-width: 800px) 100vw, 30vw"
+                  format="webp"
+                  loading="lazy"
+                />
+              )}
+              <h3>{item.name}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      {
+        photosForSlide('33')
+          .filter((file) => file.includes('metodoloxia'))
+          .map((file) => (
+            <figure class="report-wide">
+              <Image
+                src={muimentaPhoto(file)}
+                alt={report.impact.title}
+                widths={[640, 1200]}
+                sizes="100vw"
+                format="webp"
+                loading="lazy"
+              />
+              <figcaption>{captionFromFile(file, report.impact.title)}</figcaption>
+            </figure>
+          ))
+      }
+    </div>
+  </section>
+
+  <footer class="report-close">
+    <div class="wrap">
+      <h2>{report.close.title}</h2>
+      <p>{report.close.body}</p>
+      <p class="report-note">{report.close.partners}</p>
+      <p class="report-credit">{report.close.credit}</p>
+      <figure>
+        <Image
+          src={muimentaPhoto('diapo22_09_Cea_de_fin_de_ano_06.12.jpg')}
+          alt={lang === 'gl' ? 'Cea de fin de ano en Muimenta' : 'Cena de fin de año en Muimenta'}
+          widths={[640, 1200]}
+          sizes="100vw"
+          format="webp"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </footer>
+</article>

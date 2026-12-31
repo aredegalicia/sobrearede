@@ -1,0 +1,117 @@
+---
+import HeroVisual from './HeroVisual.astro';
+import MediaSlot from './MediaSlot.astro';
+import ServiceGroups from './ServiceGroups.astro';
+import ThreadRule from './ThreadRule.astro';
+import { getCopy } from '../lib/copy';
+import { href, type Lang } from '../lib/i18n';
+import { whatsappHref } from '../lib/whatsapp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = getCopy(lang);
+const project = copy.projects.featured;
+---
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">
+        <span class="kicker-org">{copy.hero.kickerOrg}</span>
+        <span class="kicker-sep" aria-hidden="true">·</span>
+        <span>{copy.hero.kickerPlace}</span>
+      </p>
+      <h1>
+        {copy.hero.line1}
+        <span class="mid">{copy.hero.line2}</span>
+        <span class="heavy">{copy.hero.line3}<span class="dot">.</span></span>
+      </h1>
+      <div class="hero-bottom">
+        <p>{copy.hero.intro}</p>
+        <a class="cta" href={whatsappHref(lang)} target="_blank" rel="noopener">{copy.hero.cta}</a>
+      </div>
+    </div>
+    <HeroVisual lang={lang} />
+  </div>
+</section>
+
+<section class="section home-preview">
+  <div class="wrap">
+    <ThreadRule />
+    <p class="arede-label">{copy.home.servicesLabel}</p>
+    <h2 class="arede-h2" set:html={copy.home.servicesTitle} />
+    <p class="delegate-line">{copy.services.delegate}</p>
+    <ServiceGroups lang={lang} />
+    <a class="more-link" href={href('services', lang)}>{copy.home.servicesCta}</a>
+  </div>
+</section>
+
+<section class="section home-preview">
+  <div class="wrap">
+    <p class="arede-label">{copy.home.projectsLabel}</p>
+    <h2 class="arede-h2" set:html={copy.home.projectsTitle} />
+    <article class="featured-work">
+      <div>
+        <p class="arede-label">{project.place}</p>
+        <h3>{project.name}</h3>
+        <p>{project.lead}</p>
+        {project.body.map((p) => <p>{p}</p>)}
+        <MediaSlot src={project.image} alt={project.imageAlt} />
+      </div>
+      <div class="facts facts-3">
+        {
+          project.facts.map((fact) => (
+            <div class="fact">
+              <b>{fact.value}</b>
+              <span>{fact.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </article>
+    <a class="more-link" href={href('projectMuimenta', lang)}>{copy.home.projectsCta}</a>
+  </div>
+</section>
+
+<section class="section home-preview home-light">
+  <div class="wrap split">
+    <div>
+      <p class="arede-label">{copy.home.conceptLabel}</p>
+      <h2 class="arede-h2" set:html={copy.home.conceptTitle} />
+    </div>
+    <div class="prose">
+      {copy.home.conceptBody.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="section home-preview home-light">
+  <div class="wrap split">
+    <div>
+      <p class="arede-label">{copy.home.aboutLabel}</p>
+      <h2 class="arede-h2" set:html={copy.home.aboutTitle} />
+    </div>
+    <div class="prose">
+      <p>{copy.about.body[3]}</p>
+      <p>
+        <strong>{copy.about.name}</strong><br />
+        {copy.about.role}
+      </p>
+      <a class="more-link" href={href('about', lang)}>{copy.home.aboutCta}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section home-preview home-light">
+  <div class="wrap">
+    <p class="arede-label">{copy.home.contactLabel}</p>
+    <h2 class="arede-h2" set:html={copy.home.contactTitle} />
+    <p class="lead">{copy.contact.intro}</p>
+    <p class="cta-row">
+      <a class="cta" href={whatsappHref(lang)} target="_blank" rel="noopener">{copy.home.contactCta}</a>
+    </p>
+  </div>
+</section>

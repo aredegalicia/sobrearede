@@ -1,0 +1,27 @@
+---
+import MediaSlot from './MediaSlot.astro';
+import { getCopy } from '../lib/copy';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  detailed?: boolean;
+  heading?: 'h2' | 'h3';
+}
+
+const { lang, detailed = false, heading = 'h3' } = Astro.props;
+const copy = getCopy(lang);
+const Heading = heading;
+---
+
+<div class="service-groups">
+  {
+    copy.services.groups.map((group, i) => (
+      <article class:list={['service-group', i % 2 === 0 ? 'is-aqua' : 'is-celeste']}>
+        <Heading>{group.title}</Heading>
+        <p>{detailed ? group.detail : group.line}</p>
+        <MediaSlot src={group.image} alt={group.imageAlt} />
+      </article>
+    ))
+  }
+</div>

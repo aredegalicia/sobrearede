@@ -1,0 +1,28 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/traballos/"
+  to = "/proxectos/"
+  status = 301
+
+[[redirects]]
+  from = "/es/trabajos/"
+  to = "/es/proyectos/"
+  status = 301
+
+[[redirects]]
+  from = "/como-traballamos-4c/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/es/como-trabajamos-4c/"
+  to = "/es/"
+  status = 301
