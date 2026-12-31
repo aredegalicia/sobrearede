@@ -24,7 +24,10 @@ const copy = getCopy(lang);
     <nav class="nav-desktop" aria-label={copy.langName}>
       {
         navPages.map((id) => (
-          <a href={href(id, lang)} aria-current={page === id ? 'page' : undefined}>
+          <a
+            href={href(id, lang)}
+            aria-current={page === id || (id === 'projects' && page === 'projectMuimenta') ? 'page' : undefined}
+          >
             {copy.nav[id]}
           </a>
         ))
@@ -54,7 +57,10 @@ const copy = getCopy(lang);
   <div class="wrap nav-mobile" id="menu-mobil" data-menu hidden>
     {
       navPages.map((id) => (
-        <a href={href(id, lang)} aria-current={page === id ? 'page' : undefined}>
+        <a
+          href={href(id, lang)}
+          aria-current={page === id || (id === 'projects' && page === 'projectMuimenta') ? 'page' : undefined}
+        >
           {copy.nav[id]}
         </a>
       ))

@@ -1,7 +1,7 @@
 ---
 import MediaSlot from './MediaSlot.astro';
 import { getCopy } from '../lib/copy';
-import type { Lang } from '../lib/i18n';
+import { href, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -29,6 +29,9 @@ const project = copy.projects.featured;
         <p>{project.lead}</p>
         {project.body.map((p) => <p>{p}</p>)}
         <MediaSlot src={project.image} alt={project.imageAlt} />
+        <p class="cta-row">
+          <a class="cta" href={href('projectMuimenta', lang)}>{copy.home.projectsCta}</a>
+        </p>
       </div>
       <div class="facts facts-3">
         {

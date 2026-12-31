@@ -5,6 +5,7 @@ import ServiceGroups from './ServiceGroups.astro';
 import ThreadRule from './ThreadRule.astro';
 import { getCopy } from '../lib/copy';
 import { href, type Lang } from '../lib/i18n';
+import { whatsappHref } from '../lib/whatsapp';
 
 interface Props {
   lang: Lang;
@@ -30,7 +31,7 @@ const project = copy.projects.featured;
       </h1>
       <div class="hero-bottom">
         <p>{copy.hero.intro}</p>
-        <a class="cta" href={href('contact', lang)}>{copy.hero.cta}</a>
+        <a class="cta" href={whatsappHref(lang)} target="_blank" rel="noopener">{copy.hero.cta}</a>
       </div>
     </div>
     <HeroVisual lang={lang} />
@@ -71,7 +72,7 @@ const project = copy.projects.featured;
         }
       </div>
     </article>
-    <a class="more-link" href={href('projects', lang)}>{copy.home.projectsCta}</a>
+    <a class="more-link" href={href('projectMuimenta', lang)}>{copy.home.projectsCta}</a>
   </div>
 </section>
 
@@ -110,7 +111,7 @@ const project = copy.projects.featured;
     <h2 class="arede-h2" set:html={copy.home.contactTitle} />
     <p class="lead">{copy.contact.intro}</p>
     <p class="cta-row">
-      <a class="cta" href={href('contact', lang)}>{copy.home.contactCta}</a>
+      <a class="cta" href={whatsappHref(lang)} target="_blank" rel="noopener">{copy.home.contactCta}</a>
     </p>
   </div>
 </section>

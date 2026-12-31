@@ -2,6 +2,7 @@
 import { site } from '../content/site';
 import { getCopy } from '../lib/copy';
 import { href, type Lang } from '../lib/i18n';
+import { whatsappHref } from '../lib/whatsapp';
 
 interface Props {
   lang: Lang;
@@ -26,7 +27,9 @@ const copy = getCopy(lang);
       <span>{copy.footer.place}</span>
       <a href={site.linkedin} rel="noopener noreferrer">{copy.footer.linkedin}</a>
       {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
-      {site.phone && <a href={`tel:${site.phone}`}>{site.phone}</a>}
+      {site.phone && (
+        <a href={whatsappHref(lang)} target="_blank" rel="noopener">{site.phone}</a>
+      )}
       <a href={href('legal', lang)}>{copy.footer.legal}</a>
       <a href={href('privacy', lang)}>{copy.footer.privacy}</a>
     </div>

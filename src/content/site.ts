@@ -16,7 +16,9 @@ export const site = {
 
   /** Déixaos baleiros para que non se amosen. */
   email: '',
-  phone: '',
+  phone: '+34 692 50 26 76',
+  /** Número de WhatsApp, só díxitos, con prefixo de país. */
+  whatsapp: '34692502676',
 
   linkedin: 'https://www.linkedin.com/company/a-rede-comunicacion',
   location: 'Mondariz-Balneario',

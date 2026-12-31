@@ -23,7 +23,10 @@ interface Props {
 
 const { lang, page, title, description } = Astro.props;
 const copy = getCopy(lang);
-const meta = copy.meta[page === 'home' ? 'home' : page] ?? copy.meta.home;
+const meta =
+  page === 'projectMuimenta'
+    ? copy.meta.projectMuimenta
+    : (copy.meta[page === 'home' ? 'home' : page] ?? copy.meta.home);
 const pageTitle = title ?? meta.title;
 const pageDescription = description ?? meta.description;
 const canonical = new URL(href(page, lang), site.url).href;

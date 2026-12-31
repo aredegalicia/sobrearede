@@ -30,6 +30,11 @@ export const gl = {
       title: 'Proxectos · A Rede Comunicación',
       description: 'Proxectos de A Rede Comunicación.',
     },
+    projectMuimenta: {
+      title: 'Muimenta Viva · Fase Cero · A Rede Comunicación',
+      description:
+        'Informe da Fase Cero de Muimenta Viva: 24 encontros, 7 residencias e 87 publicacións en 26 semanas. Carballeda de Avia, 2026.',
+    },
     about: {
       title: 'Quen somos · A Rede Comunicación',
       description:
@@ -65,9 +70,9 @@ export const gl = {
     intro: 'Desde A Rede Comunicación acompaño a proxectos do rural galego.',
     cta: 'Falemos',
     thread: {
-      village: 'a aldea, a feira',
+      village: 'a comunidade, a feira',
       crafts: 'os oficios de cada día',
-      whatsapp: 'e o grupo de WhatsApp',
+      ideas: 'e as ideas que medran',
     },
     domain: 'sobrearede.com',
   },
@@ -76,7 +81,7 @@ export const gl = {
     conceptTitle: 'Un signo non vive <strong>só</strong>.',
     conceptBody: [
       'O nome vén da semiótica e da teoría do signo de Peirce. Cada signo vive nunha rede de signos.',
-      'A comunicación só ten sentido dentro desa rede: a aldea, a feira, o grupo de WhatsApp.',
+      'A comunicación só ten sentido dentro desa rede: a comunidade, a feira, as ideas que medran.',
     ],
     servicesLabel: 'Que facemos',
     servicesTitle: 'O traballo, en <strong>rede</strong>.',
@@ -167,7 +172,9 @@ export const gl = {
   contact: {
     label: 'Contacto',
     title: 'Falemos con <strong>calma</strong>.',
-    intro: 'Escribe o que queiras contar. Leo a mensaxe e respondo.',
+    intro: 'O camiño máis directo é WhatsApp. Se o prefires, tamén podes deixar unha mensaxe no formulario.',
+    whatsappCta: 'Escribir por WhatsApp',
+    formLead: 'Ou deixa a mensaxe aquí. Leo o formulario e respondo.',
     linkedin: 'LinkedIn de A Rede Comunicación',
     formName: 'contacto-gl',
     name: 'Nome',

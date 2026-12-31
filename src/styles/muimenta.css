@@ -1,0 +1,370 @@
+.report {
+  background: var(--arede-branco);
+  color: var(--arede-tinta);
+}
+
+.report-cover {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  color: #fff;
+  overflow: hidden;
+}
+
+.report img.report-cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.report-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 12, 12, 0.15), rgba(12, 12, 12, 0.72));
+}
+
+.report-cover-copy {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2 * var(--arede-gutter), var(--arede-max));
+  margin: 0 auto;
+  padding: 5.5rem 0 2.4rem;
+}
+
+.report-kicker,
+.report-date {
+  margin: 0 0 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.report-cover h1 {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 6.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.report-subtitle,
+.report-place {
+  margin: 0.8rem 0 0;
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+}
+
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report-stats b {
+  display: block;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1;
+}
+
+.report-stats span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.report-stats-ink {
+  color: var(--arede-tinta);
+  margin-bottom: 1.5rem;
+}
+
+.report-credit {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.86;
+}
+
+.report-toc {
+  padding: 2.4rem 0 0.4rem;
+}
+
+.report-toc ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.1rem;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.report-toc a {
+  text-decoration: none;
+  border-bottom: 1px solid var(--arede-aqua);
+}
+
+.report-section,
+.report-close {
+  padding: clamp(2.6rem, 6vw, 4.6rem) 0;
+  scroll-margin-top: 96px;
+}
+
+.report-tint {
+  background: color-mix(in srgb, var(--arede-aqua) 16%, white);
+}
+
+.report-section h2,
+.report-close h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.report-section h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.report-lead {
+  max-width: 42rem;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.report-follow {
+  margin-top: 2.6rem;
+}
+
+.report-source,
+.report-note {
+  color: var(--arede-gris-texto);
+  font-size: 0.95rem;
+}
+
+.report-split,
+.report-host {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.report-split {
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: start;
+  margin-bottom: 1.6rem;
+}
+
+.report figure {
+  margin: 0;
+}
+
+.report img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+
+.report figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--arede-gris-texto);
+}
+
+.report-gallery,
+.report-people,
+.report-press,
+.report-pillars,
+.report-cards,
+.report-months {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.report-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.report-gallery-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.report-gallery-3,
+.report-press,
+.report-pillars,
+.report-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.report-people {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.report-months {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.report-months article,
+.report-pillars article,
+.report-cards article,
+.report-event {
+  background: #fff;
+}
+
+.report-months ul,
+.report-tasks {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.report-compare {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.2rem 0 1.6rem;
+}
+
+.report-compare-head,
+.report-compare-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.report-compare-head {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.report-compare-row strong {
+  background: var(--arede-aqua);
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  font-weight: 650;
+}
+
+.report-event {
+  padding: 1.4rem 0 0.4rem;
+  border-top: 1px solid var(--arede-gris-claro);
+}
+
+.report-date {
+  display: inline-block;
+  background: #f3d34a;
+  color: var(--arede-tinta);
+  padding: 0.2rem 0.55rem;
+  letter-spacing: 0.04em;
+}
+
+.report-flow {
+  display: inline-block;
+  background: var(--arede-aqua);
+  padding: 0.55rem 0.8rem;
+  border-radius: 12px;
+  font-weight: 650;
+}
+
+.report-table-wrap {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.report-table th,
+.report-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.7rem 0.65rem;
+  border-bottom: 1px solid var(--arede-gris-claro);
+}
+
+.report-table th {
+  background: #f3d34a;
+}
+
+.report-quote {
+  margin: 1rem 0 1.4rem;
+  padding: 1rem 1.1rem;
+  border-left: 4px solid var(--arede-celeste);
+  background: #fff;
+}
+
+.report-quote p {
+  margin: 0.3rem 0;
+}
+
+.report-wide {
+  margin: 1rem 0 1.4rem;
+}
+
+.report-missing {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--arede-celeste) 28%, white);
+  font-weight: 650;
+  text-align: center;
+  padding: 1rem;
+}
+
+.report-close {
+  background: #1c1b1a;
+  color: #fff;
+}
+
+.report-close .report-note,
+.report-close .report-credit {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.report-close figure {
+  margin-top: 1.6rem;
+}
+
+@media (max-width: 900px) {
+  .report-split,
+  .report-gallery,
+  .report-gallery-2,
+  .report-gallery-3,
+  .report-press,
+  .report-pillars,
+  .report-cards,
+  .report-people,
+  .report-months,
+  .report-stats,
+  .report-compare-head,
+  .report-compare-row {
+    grid-template-columns: 1fr;
+  }
+
+  .report-people,
+  .report-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .report-people,
+  .report-gallery {
+    grid-template-columns: 1fr;
+  }
+}

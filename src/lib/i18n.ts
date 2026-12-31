@@ -4,6 +4,7 @@ export type PageId =
   | 'home'
   | 'services'
   | 'projects'
+  | 'projectMuimenta'
   | 'about'
   | 'contact'
   | 'thanks'
@@ -14,6 +15,7 @@ export const routes: Record<PageId, Record<Lang, string>> = {
   home: { gl: '/', es: '/es/' },
   services: { gl: '/que-facemos/', es: '/es/que-hacemos/' },
   projects: { gl: '/proxectos/', es: '/es/proyectos/' },
+  projectMuimenta: { gl: '/proxectos/muimenta-viva/', es: '/es/proyectos/muimenta-viva/' },
   about: { gl: '/quen-somos/', es: '/es/quienes-somos/' },
   contact: { gl: '/contacto/', es: '/es/contacto/' },
   thanks: { gl: '/grazas/', es: '/es/gracias/' },

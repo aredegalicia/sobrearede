@@ -232,6 +232,16 @@ a {
   filter: brightness(0.97);
 }
 
+.cta-secondary {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--arede-tinta);
+}
+
+.form-alt {
+  margin-top: 1.4rem;
+  color: var(--arede-gris-texto);
+}
+
 .hero-visual {
   position: relative;
 }
@@ -270,7 +280,7 @@ a {
   font-weight: 500;
 }
 
-.hero-word.whatsapp {
+.hero-word.ideas {
   left: 8%;
   right: auto;
   top: 80%;
@@ -773,7 +783,7 @@ a {
     top: 47%;
   }
 
-  .hero-word.whatsapp {
+  .hero-word.ideas {
     left: 7%;
     right: auto;
     top: auto;

@@ -2,6 +2,7 @@
 import { site } from '../content/site';
 import { getCopy } from '../lib/copy';
 import { href, type Lang } from '../lib/i18n';
+import { whatsappHref } from '../lib/whatsapp';
 
 interface Props {
   lang: Lang;
@@ -31,11 +32,18 @@ const action = href('thanks', lang);
           {copy.contact.emailLabel}: <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
       )}
+      <p class="cta-row">
+        <a class="cta" href={whatsappHref(lang)} target="_blank" rel="noopener">
+          {copy.contact.whatsappCta}
+        </a>
+      </p>
       {site.phone && (
         <p>
-          {copy.contact.phoneLabel}: <a href={`tel:${site.phone}`}>{site.phone}</a>
+          {copy.contact.phoneLabel}:{' '}
+          <a href={whatsappHref(lang)} target="_blank" rel="noopener">{site.phone}</a>
         </p>
       )}
+      <p class="form-alt">{copy.contact.formLead}</p>
       <p>{site.location}</p>
     </div>
     <form
@@ -74,7 +82,7 @@ const action = href('thanks', lang);
         </span>
       </label>
       <div>
-        <button class="cta" type="submit">{copy.contact.submit}</button>
+        <button class="cta cta-secondary" type="submit">{copy.contact.submit}</button>
       </div>
     </form>
   </div>
